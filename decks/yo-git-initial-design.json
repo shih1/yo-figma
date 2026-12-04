@@ -1,0 +1,184 @@
+{
+  "name": "yo-git-initial-design",
+  "canvasWidth": 1200,
+  "canvasHeight": 750,
+  "tokens": {
+    "--bg": "#0b0d12",
+    "--sidebar-bg": "#11141c",
+    "--card-bg": "#161a24",
+    "--ink": "#f4f5f7",
+    "--ink-muted": "#8b93a7",
+    "--accent": "#6366f1",
+    "--plot-bg": "#0f1219"
+  },
+  "slides": [
+    {
+      "id": "slide-repo-home",
+      "title": "1. Repo Home & Live Radar",
+      "notes": "Main repository view for a high-concurrency codebase. Standard git clone/push over SSH/HTTPS, GitHub outbound mirror badge in the header, and live file-level presence/leases right inside the file tree so you immediately see who (human or agent) is slamming which files.",
+      "background": "#0b0d12",
+      "elements": [
+        { "id": "r-top", "type": "rect", "x": 0, "y": 0, "w": 1200, "h": 52, "fill": "#11141c", "stroke": "#232838", "strokeWidth": 1, "radius": 0, "text": "", "fontSize": 13, "fontWeight": 600, "color": "#f4f5f7", "align": "left" },
+        { "id": "r-brand", "type": "text", "x": 18, "y": 14, "w": 240, "h": 26, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "◆ yo-git   /   acme / core-api", "fontSize": 14, "fontWeight": 800, "color": "#f4f5f7", "align": "left" },
+        { "id": "r-search", "type": "pill", "x": 360, "y": 10, "w": 360, "h": 32, "fill": "#181c27", "stroke": "#2c3347", "strokeWidth": 1, "radius": 8, "text": "Search files, CPs, symbols, agents...     ⌘K", "fontSize": 12, "fontWeight": 500, "color": "#8b93a7", "align": "center" },
+        { "id": "r-mirror", "type": "pill", "x": 760, "y": 11, "w": 226, "h": 30, "fill": "#0d2818", "stroke": "#16a34a", "strokeWidth": 1, "radius": 999, "text": "⇄ GitHub Mirror · Synced 12s", "fontSize": 11, "fontWeight": 700, "color": "#4ade80", "align": "center" },
+        { "id": "r-clone", "type": "pill", "x": 1000, "y": 11, "w": 180, "h": 30, "fill": "#4f46e5", "stroke": "#6366f1", "strokeWidth": 1, "radius": 8, "text": "git clone (SSH/HTTPS) ▾", "fontSize": 11, "fontWeight": 700, "color": "#ffffff", "align": "center" },
+
+        { "id": "r-side", "type": "rect", "x": 0, "y": 52, "w": 228, "h": 698, "fill": "#11141c", "stroke": "#232838", "strokeWidth": 1, "radius": 0, "text": "", "fontSize": 12, "fontWeight": 500, "color": "#f4f5f7", "align": "left" },
+        { "id": "r-nav1", "type": "rect", "x": 12, "y": 70, "w": 204, "h": 36, "fill": "#1e2436", "stroke": "#37415e", "strokeWidth": 1, "radius": 8, "text": "  📁  Code & Tree", "fontSize": 13, "fontWeight": 700, "color": "#ffffff", "align": "left" },
+        { "id": "r-nav2", "type": "rect", "x": 12, "y": 114, "w": 204, "h": 36, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 8, "text": "  ⇄  Change Proposals   (14)", "fontSize": 13, "fontWeight": 600, "color": "#9ca3b8", "align": "left" },
+        { "id": "r-nav3", "type": "rect", "x": 12, "y": 154, "w": 204, "h": 36, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 8, "text": "  ⚡  Landing Queue       (4)", "fontSize": 13, "fontWeight": 600, "color": "#9ca3b8", "align": "left" },
+        { "id": "r-nav4", "type": "rect", "x": 12, "y": 194, "w": 204, "h": 36, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 8, "text": "  ◎  Overlap Radar       (2)", "fontSize": 13, "fontWeight": 600, "color": "#fbbf24", "align": "left" },
+        { "id": "r-nav5", "type": "rect", "x": 12, "y": 234, "w": 204, "h": 36, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 8, "text": "  🤖  Agents             (6 live)", "fontSize": 13, "fontWeight": 600, "color": "#9ca3b8", "align": "left" },
+        { "id": "r-nav6", "type": "rect", "x": 12, "y": 274, "w": 204, "h": 36, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 8, "text": "  ●  Issues             (29)", "fontSize": 13, "fontWeight": 600, "color": "#9ca3b8", "align": "left" },
+        { "id": "r-nav7", "type": "rect", "x": 12, "y": 314, "w": 204, "h": 36, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 8, "text": "  ⚙  Mirror & Settings", "fontSize": 13, "fontWeight": 600, "color": "#9ca3b8", "align": "left" },
+
+        { "id": "r-live-box", "type": "rect", "x": 12, "y": 400, "w": 204, "h": 210, "fill": "#151925", "stroke": "#252b3d", "strokeWidth": 1, "radius": 10, "text": "LIVE SLAMMING THIS REPO\n\n● @maya (human)\n   src/orders/checkout.go\n● agent/claude-backend\n   CP-102 · src/orders/\n● agent/codex-tests\n   CP-105 · tests/api/\n● @dan (human)\n   CP-108 · ui/diff.tsx", "fontSize": 11, "fontWeight": 600, "color": "#cbd5e1", "align": "left" },
+        { "id": "r-ram", "type": "pill", "x": 14, "y": 698, "w": 200, "h": 28, "fill": "#141824", "stroke": "#272e42", "strokeWidth": 1, "radius": 8, "text": "reftable · 184 MB RAM · green", "fontSize": 11, "fontWeight": 600, "color": "#64748b", "align": "center" },
+
+        { "id": "r-branch", "type": "pill", "x": 252, "y": 72, "w": 140, "h": 32, "fill": "#161a24", "stroke": "#2c3347", "strokeWidth": 1, "radius": 8, "text": "⎇ main (green ✓) ▾", "fontSize": 12, "fontWeight": 700, "color": "#4ade80", "align": "center" },
+        { "id": "r-stats", "type": "text", "x": 408, "y": 78, "w": 520, "h": 22, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "42 branches  ·  14 open CPs (4 stacks)  ·  38 landed today  ·  0 broken main commits", "fontSize": 12, "fontWeight": 600, "color": "#8b93a7", "align": "left" },
+        { "id": "r-cmd", "type": "rect", "x": 252, "y": 116, "w": 920, "h": 42, "fill": "#131722", "stroke": "#252b3d", "strokeWidth": 1, "radius": 8, "text": "  git remote add origin ssh://git@code.mysite.com:2222/acme/core-api.git    ·    Last landed: 57ef3c5 (CP-97 · agent/claude-backend) 2m ago", "fontSize": 12, "fontWeight": 500, "color": "#94a3b8", "align": "left" },
+
+        { "id": "r-tree", "type": "rect", "x": 252, "y": 172, "w": 920, "h": 310, "fill": "#161a24", "stroke": "#252b3d", "strokeWidth": 1, "radius": 10, "text": "", "fontSize": 12, "fontWeight": 500, "color": "#f4f5f7", "align": "left" },
+        { "id": "r-tree-h", "type": "text", "x": 272, "y": 186, "w": 880, "h": 24, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "FILE / DIRECTORY                         ACTIVE NOW (HUMANS & AGENTS)              LAST LANDED", "fontSize": 11, "fontWeight": 700, "color": "#64748b", "align": "left" },
+        { "id": "r-f1", "type": "rect", "x": 266, "y": 218, "w": 892, "h": 40, "fill": "#1c202e", "stroke": "#3b2f16", "strokeWidth": 1, "radius": 6, "text": "  📁 src/orders/                         ⚠ OVERLAP: @maya (CP-109) + claude-backend (CP-102)     2m ago", "fontSize": 12, "fontWeight": 600, "color": "#fde68a", "align": "left" },
+        { "id": "r-f2", "type": "rect", "x": 266, "y": 266, "w": 892, "h": 40, "fill": "#121620", "stroke": "#232838", "strokeWidth": 1, "radius": 6, "text": "  📁 src/auth/                           🔒 Protected (Humans only — agent pre-receive deny)      3h ago", "fontSize": 12, "fontWeight": 600, "color": "#cbd5e1", "align": "left" },
+        { "id": "r-f3", "type": "rect", "x": 266, "y": 314, "w": 892, "h": 40, "fill": "#121620", "stroke": "#232838", "strokeWidth": 1, "radius": 6, "text": "  📁 tests/api/                          ● Lease: agent/codex-tests (CP-105 · 48/48 passing)      14m ago", "fontSize": 12, "fontWeight": 600, "color": "#93c5fd", "align": "left" },
+        { "id": "r-f4", "type": "rect", "x": 266, "y": 362, "w": 892, "h": 40, "fill": "#121620", "stroke": "#232838", "strokeWidth": 1, "radius": 6, "text": "  📁 ui/                                 ● Active: @dan (CP-108 · interdiff viewer)               26m ago", "fontSize": 12, "fontWeight": 600, "color": "#cbd5e1", "align": "left" },
+        { "id": "r-f5", "type": "rect", "x": 266, "y": 410, "w": 892, "h": 40, "fill": "#121620", "stroke": "#232838", "strokeWidth": 1, "radius": 6, "text": "  📄 .yo/checks.toml                     🔒 Protected · runs go test, lint, playwright             2d ago", "fontSize": 12, "fontWeight": 600, "color": "#94a3b8", "align": "left" },
+
+        { "id": "r-readme", "type": "rect", "x": 252, "y": 498, "w": 920, "h": 224, "fill": "#161a24", "stroke": "#252b3d", "strokeWidth": 1, "radius": 10, "text": "README.md\n\n# acme/core-api\nHigh-concurrency checkout & ledger API. Standard Git pushes automatically open Change Proposals.\n\nQuick Push:\n  $ git push origin HEAD:feat/orders-v2   ->   opens CP + runs Overlap Radar + triggers yo-runner\n\nGitHub Mirror:\n  Outbound mirror active: main -> github.com/acme/core-api (automatic on every atomic Landing Queue merge).", "fontSize": 12, "fontWeight": 500, "color": "#cbd5e1", "align": "left" }
+      ]
+    },
+    {
+      "id": "slide-inbox",
+      "title": "2. Change Proposal Inbox",
+      "notes": "Linear-fast keyboard-driven Review Inbox. Groups stacked CPs visually, highlights verified agent Evidence Bundles, surfaces live Overlap Radar warnings, and lets reviewers approve (a) or enqueue entire stacks (e) without touching a mouse.",
+      "background": "#0b0d12",
+      "elements": [
+        { "id": "i-top", "type": "rect", "x": 0, "y": 0, "w": 1200, "h": 52, "fill": "#11141c", "stroke": "#232838", "strokeWidth": 1, "radius": 0, "text": "", "fontSize": 13, "fontWeight": 600, "color": "#f4f5f7", "align": "left" },
+        { "id": "i-brand", "type": "text", "x": 18, "y": 14, "w": 360, "h": 26, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "◆ yo-git  /  acme / core-api  ·  Change Proposals", "fontSize": 14, "fontWeight": 800, "color": "#f4f5f7", "align": "left" },
+        { "id": "i-tab1", "type": "pill", "x": 580, "y": 10, "w": 150, "h": 32, "fill": "#4f46e5", "stroke": "#6366f1", "strokeWidth": 1, "radius": 8, "text": "Verified & Ready (6)", "fontSize": 12, "fontWeight": 700, "color": "#ffffff", "align": "center" },
+        { "id": "i-tab2", "type": "pill", "x": 740, "y": 10, "w": 140, "h": 32, "fill": "#181c27", "stroke": "#ca8a04", "strokeWidth": 1, "radius": 8, "text": "⚠ Overlaps (2)", "fontSize": 12, "fontWeight": 700, "color": "#fbbf24", "align": "center" },
+        { "id": "i-tab3", "type": "pill", "x": 890, "y": 10, "w": 136, "h": 32, "fill": "#181c27", "stroke": "#2c3347", "strokeWidth": 1, "radius": 8, "text": "In Queue (4)", "fontSize": 12, "fontWeight": 600, "color": "#cbd5e1", "align": "center" },
+        { "id": "i-tab4", "type": "pill", "x": 1036, "y": 10, "w": 142, "h": 32, "fill": "#181c27", "stroke": "#2c3347", "strokeWidth": 1, "radius": 8, "text": "All Open (14)", "fontSize": 12, "fontWeight": 600, "color": "#94a3b8", "align": "center" },
+
+        { "id": "i-stack-hdr", "type": "text", "x": 28, "y": 72, "w": 700, "h": 24, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "STACK #14 · ORDERS IDEMPOTENCY (3 STACKED CPs · AUTO-RESTACK ENABLED)", "fontSize": 11, "fontWeight": 800, "color": "#818cf8", "align": "left" },
+
+        { "id": "i-row1", "type": "rect", "x": 28, "y": 102, "w": 1144, "h": 88, "fill": "#161a24", "stroke": "#22c55e", "strokeWidth": 1.5, "radius": 10, "text": "", "fontSize": 12, "fontWeight": 500, "color": "#f4f5f7", "align": "left" },
+        { "id": "i-r1-txt", "type": "text", "x": 48, "y": 116, "w": 720, "h": 62, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "├─ CP-101  Add idempotency_key column & migration\n   🤖 agent/claude-backend (sponsor: @maya)  ·  +84 / -6  ·  Rev 2 (interdiff: +12)  ·  $0.41  ·  42/42 tests PASS", "fontSize": 13, "fontWeight": 600, "color": "#f4f5f7", "align": "left" },
+        { "id": "i-r1-b1", "type": "pill", "x": 830, "y": 130, "w": 130, "h": 30, "fill": "#0d2818", "stroke": "#16a34a", "strokeWidth": 1, "radius": 999, "text": "✓ EVIDENCE OK", "fontSize": 11, "fontWeight": 800, "color": "#4ade80", "align": "center" },
+        { "id": "i-r1-b2", "type": "pill", "x": 974, "y": 126, "w": 180, "h": 38, "fill": "#16a34a", "stroke": "#22c55e", "strokeWidth": 1, "radius": 8, "text": "⚡ Enqueue Stack (e)", "fontSize": 12, "fontWeight": 800, "color": "#ffffff", "align": "center" },
+
+        { "id": "i-row2", "type": "rect", "x": 52, "y": 200, "w": 1120, "h": 88, "fill": "#1c202e", "stroke": "#eab308", "strokeWidth": 2, "radius": 10, "text": "", "fontSize": 12, "fontWeight": 500, "color": "#f4f5f7", "align": "left" },
+        { "id": "i-r2-txt", "type": "text", "x": 72, "y": 214, "w": 710, "h": 62, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "├─ CP-102  Enforce idempotency in POST /orders/checkout   ◀ SELECTED\n   🤖 agent/claude-backend  ·  +142 / -31  ·  Rev 2  ·  $0.62  ·  ⚠ Overlaps @maya (CP-109) lines 42-88", "fontSize": 13, "fontWeight": 700, "color": "#ffffff", "align": "left" },
+        { "id": "i-r2-b1", "type": "pill", "x": 830, "y": 228, "w": 130, "h": 30, "fill": "#422006", "stroke": "#eab308", "strokeWidth": 1, "radius": 999, "text": "⚠ 1 OVERLAP", "fontSize": 11, "fontWeight": 800, "color": "#fde047", "align": "center" },
+        { "id": "i-r2-b2", "type": "pill", "x": 974, "y": 224, "w": 180, "h": 38, "fill": "#4f46e5", "stroke": "#6366f1", "strokeWidth": 1, "radius": 8, "text": "Inspect Interdiff (d)", "fontSize": 12, "fontWeight": 800, "color": "#ffffff", "align": "center" },
+
+        { "id": "i-row3", "type": "rect", "x": 76, "y": 298, "w": 1096, "h": 80, "fill": "#161a24", "stroke": "#2c3347", "strokeWidth": 1, "radius": 10, "text": "", "fontSize": 12, "fontWeight": 500, "color": "#f4f5f7", "align": "left" },
+        { "id": "i-r3-txt", "type": "text", "x": 96, "y": 312, "w": 710, "h": 54, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "└─ CP-103  Add retry-safe integration tests for checkout idempotency\n   🤖 agent/codex-tests  ·  +210 / -0  ·  Rev 1  ·  $0.29  ·  18/18 tests PASS · 0 overlaps", "fontSize": 13, "fontWeight": 600, "color": "#cbd5e1", "align": "left" },
+        { "id": "i-r3-b1", "type": "pill", "x": 830, "y": 324, "w": 130, "h": 30, "fill": "#0d2818", "stroke": "#16a34a", "strokeWidth": 1, "radius": 999, "text": "✓ EVIDENCE OK", "fontSize": 11, "fontWeight": 800, "color": "#4ade80", "align": "center" },
+        { "id": "i-r3-b2", "type": "pill", "x": 974, "y": 320, "w": 180, "h": 38, "fill": "#1e2436", "stroke": "#37415e", "strokeWidth": 1, "radius": 8, "text": "Approve (a)", "fontSize": 12, "fontWeight": 700, "color": "#e2e8f0", "align": "center" },
+
+        { "id": "i-solo-hdr", "type": "text", "x": 28, "y": 404, "w": 500, "h": 24, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "STANDALONE CHANGE PROPOSALS (HUMANS & AGENTS)", "fontSize": 11, "fontWeight": 800, "color": "#8b93a7", "align": "left" },
+
+        { "id": "i-row4", "type": "rect", "x": 28, "y": 434, "w": 1144, "h": 82, "fill": "#161a24", "stroke": "#2c3347", "strokeWidth": 1, "radius": 10, "text": "", "fontSize": 12, "fontWeight": 500, "color": "#f4f5f7", "align": "left" },
+        { "id": "i-r4-txt", "type": "text", "x": 48, "y": 448, "w": 750, "h": 54, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "CP-108  Virtualize 5,000-line interdiff renderer in web SPA\n👤 @dan (human)  ·  +188 / -94  ·  Rev 1  ·  Screenshots attached  ·  Checks PASS", "fontSize": 13, "fontWeight": 600, "color": "#f4f5f7", "align": "left" },
+        { "id": "i-r4-b1", "type": "pill", "x": 830, "y": 460, "w": 130, "h": 30, "fill": "#172554", "stroke": "#3b82f6", "strokeWidth": 1, "radius": 999, "text": "⚡ IN QUEUE #2", "fontSize": 11, "fontWeight": 800, "color": "#60a5fa", "align": "center" },
+        { "id": "i-r4-b2", "type": "pill", "x": 974, "y": 456, "w": 180, "h": 38, "fill": "#1e2436", "stroke": "#37415e", "strokeWidth": 1, "radius": 8, "text": "View Queue →", "fontSize": 12, "fontWeight": 700, "color": "#e2e8f0", "align": "center" },
+
+        { "id": "i-row5", "type": "rect", "x": 28, "y": 528, "w": 1144, "h": 82, "fill": "#161a24", "stroke": "#2c3347", "strokeWidth": 1, "radius": 10, "text": "", "fontSize": 12, "fontWeight": 500, "color": "#f4f5f7", "align": "left" },
+        { "id": "i-r5-txt", "type": "text", "x": 48, "y": 542, "w": 750, "h": 54, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "CP-109  Refactor checkout tax calculation for EU VAT\n👤 @maya (human)  ·  +96 / -44  ·  Rev 3  ·  ⚠ Overlaps CP-102 (src/orders/checkout.go)", "fontSize": 13, "fontWeight": 600, "color": "#f4f5f7", "align": "left" },
+        { "id": "i-r5-b1", "type": "pill", "x": 830, "y": 554, "w": 130, "h": 30, "fill": "#422006", "stroke": "#eab308", "strokeWidth": 1, "radius": 999, "text": "⚠ 1 OVERLAP", "fontSize": 11, "fontWeight": 800, "color": "#fde047", "align": "center" },
+        { "id": "i-r5-b2", "type": "pill", "x": 974, "y": 550, "w": 180, "h": 38, "fill": "#1e2436", "stroke": "#37415e", "strokeWidth": 1, "radius": 8, "text": "Stack on CP-102", "fontSize": 12, "fontWeight": 700, "color": "#fde68a", "align": "center" },
+
+        { "id": "i-kbd", "type": "rect", "x": 28, "y": 688, "w": 1144, "h": 40, "fill": "#11141c", "stroke": "#232838", "strokeWidth": 1, "radius": 8, "text": "   KEYBOARD TRIAGE:    [j / k] Navigate    [Enter / d] Open Interdiff    [a] Approve    [e] Enqueue to Land    [s] Restack    [⌘K] Command Palette", "fontSize": 12, "fontWeight": 600, "color": "#8b93a7", "align": "left" }
+      ]
+    },
+    {
+      "id": "slide-cp-detail",
+      "title": "3. Change Proposal + Evidence",
+      "notes": "Inside CP-102. Instead of dumping a raw 500-line diff, reviewers see the Stack chain at the top, a live Overlap Radar alert, the structured Agent Evidence Bundle on the left (plan, test matrix, cost, provenance), and the Rev 1 -> Rev 2 Interdiff on the right.",
+      "background": "#0b0d12",
+      "elements": [
+        { "id": "c-top", "type": "rect", "x": 0, "y": 0, "w": 1200, "h": 56, "fill": "#11141c", "stroke": "#232838", "strokeWidth": 1, "radius": 0, "text": "", "fontSize": 13, "fontWeight": 600, "color": "#f4f5f7", "align": "left" },
+        { "id": "c-title", "type": "text", "x": 20, "y": 14, "w": 620, "h": 28, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "← Inbox   |   CP-102  Enforce idempotency in POST /orders/checkout", "fontSize": 14, "fontWeight": 800, "color": "#ffffff", "align": "left" },
+        { "id": "c-approve", "type": "pill", "x": 860, "y": 11, "w": 144, "h": 34, "fill": "#16a34a", "stroke": "#22c55e", "strokeWidth": 1, "radius": 8, "text": "✓ Approve (a)", "fontSize": 12, "fontWeight": 800, "color": "#ffffff", "align": "center" },
+        { "id": "c-queue", "type": "pill", "x": 1016, "y": 11, "w": 164, "h": 34, "fill": "#4f46e5", "stroke": "#6366f1", "strokeWidth": 1, "radius": 8, "text": "⚡ Enqueue Stack (e)", "fontSize": 12, "fontWeight": 800, "color": "#ffffff", "align": "center" },
+
+        { "id": "c-stackbar", "type": "rect", "x": 20, "y": 68, "w": 1160, "h": 40, "fill": "#161a24", "stroke": "#2c3347", "strokeWidth": 1, "radius": 8, "text": "  STACK #14:   [ CP-101 ✓ Approved ]  ──▶  [ ● CP-102 (Current · Rev 2) ]  ──▶  [ CP-103 Tests ]      |   Change-ID: kpqz8m1v (jj compatible)", "fontSize": 12, "fontWeight": 700, "color": "#c7d2fe", "align": "left" },
+
+        { "id": "c-warn", "type": "rect", "x": 20, "y": 118, "w": 1160, "h": 42, "fill": "#2d1b06", "stroke": "#eab308", "strokeWidth": 1.5, "radius": 8, "text": "  ⚠ LIVE OVERLAP RADAR:  src/orders/checkout.go (lines 42–88) is also modified by @maya in CP-109.   [View Collision Diff]   [Auto-Stack CP-109 on top]", "fontSize": 12, "fontWeight": 700, "color": "#fde047", "align": "left" },
+
+        { "id": "c-ev-card", "type": "rect", "x": 20, "y": 174, "w": 420, "h": 552, "fill": "#141824", "stroke": "#2c3347", "strokeWidth": 1, "radius": 10, "text": "", "fontSize": 12, "fontWeight": 500, "color": "#f4f5f7", "align": "left" },
+        { "id": "c-ev-h", "type": "text", "x": 38, "y": 190, "w": 380, "h": 24, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "AGENT EVIDENCE BUNDLE  (VERIFIED ✓)", "fontSize": 11, "fontWeight": 800, "color": "#4ade80", "align": "left" },
+        { "id": "c-ev-meta", "type": "rect", "x": 36, "y": 222, "w": 388, "h": 88, "fill": "#1b2030", "stroke": "#2f374f", "strokeWidth": 1, "radius": 8, "text": "Author:   🤖 agent/claude-backend (Sponsor: @maya)\nTask:     ISSUE-142 (Prevent duplicate Stripe charges)\nModel:    claude-sonnet · 31.4k tok · $0.62 · 48s", "fontSize": 11, "fontWeight": 600, "color": "#cbd5e1", "align": "left" },
+        { "id": "c-ev-plan", "type": "rect", "x": 36, "y": 324, "w": 388, "h": 144, "fill": "#1b2030", "stroke": "#2f374f", "strokeWidth": 1, "radius": 8, "text": "REASONING & PLAN SUMMARY\n1. Read Idempotency-Key header in checkout handler.\n2. Wrap order insert + key insert in single PG tx.\n3. Return cached 200 JSON on unique violation.\n\nTradeoff: Kept 24h TTL cleanup in async PG worker\ninstead of Redis (matches zero-Redis ADR-004).", "fontSize": 11, "fontWeight": 500, "color": "#e2e8f0", "align": "left" },
+        { "id": "c-ev-tests", "type": "rect", "x": 36, "y": 482, "w": 388, "h": 140, "fill": "#0d2218", "stroke": "#166534", "strokeWidth": 1, "radius": 8, "text": "VERIFICATION MATRIX (yo-runner · 14.2s)\n✓ go test ./src/orders/...        42/42 PASS (3.1s)\n✓ golangci-lint run               0 warnings (2.4s)\n✓ pre-receive path policy         PASS (src/orders/**)\n✓ secret scan                     0 leaks", "fontSize": 11, "fontWeight": 600, "color": "#86efac", "align": "left" },
+        { "id": "c-ev-trace", "type": "pill", "x": 36, "y": 640, "w": 388, "h": 34, "fill": "#1e2436", "stroke": "#37415e", "strokeWidth": 1, "radius": 8, "text": "Open Full Agent Session Trace & Artifacts ↗", "fontSize": 12, "fontWeight": 700, "color": "#93c5fd", "align": "center" },
+
+        { "id": "c-diff-card", "type": "rect", "x": 456, "y": 174, "w": 724, "h": 552, "fill": "#141824", "stroke": "#2c3347", "strokeWidth": 1, "radius": 10, "text": "", "fontSize": 12, "fontWeight": 500, "color": "#f4f5f7", "align": "left" },
+        { "id": "c-diff-t1", "type": "pill", "x": 474, "y": 190, "w": 220, "h": 30, "fill": "#4f46e5", "stroke": "#6366f1", "strokeWidth": 1, "radius": 6, "text": "Interdiff: Rev 1 → Rev 2 (+14)", "fontSize": 11, "fontWeight": 800, "color": "#ffffff", "align": "center" },
+        { "id": "c-diff-t2", "type": "pill", "x": 704, "y": 190, "w": 170, "h": 30, "fill": "#1b2030", "stroke": "#2f374f", "strokeWidth": 1, "radius": 6, "text": "Full Diff (+142 / -31)", "fontSize": 11, "fontWeight": 600, "color": "#94a3b8", "align": "center" },
+        { "id": "c-diff-file", "type": "text", "x": 474, "y": 234, "w": 680, "h": 24, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "src/orders/checkout.go   (Showing only changes since @maya's Rev 1 review)", "fontSize": 12, "fontWeight": 700, "color": "#cbd5e1", "align": "left" },
+        { "id": "c-diff-code", "type": "rect", "x": 474, "y": 264, "w": 688, "h": 268, "fill": "#0c0f17", "stroke": "#232838", "strokeWidth": 1, "radius": 8, "text": "  58   key := r.Header.Get(\"Idempotency-Key\")\n- 59   if key == \"\" { return errMissingKey }\n+ 59   if len(key) < 8 || len(key) > 128 {\n+ 60       return writeErr(w, 400, \"invalid idempotency key length\")\n+ 61   }\n  62   tx, err := s.db.BeginTx(ctx, nil)\n+ 63   if cached, ok := lookupKeyTx(ctx, tx, key); ok {\n+ 64       return writeJSON(w, 200, cached)\n+ 65   }", "fontSize": 12, "fontWeight": 600, "color": "#a7f3d0", "align": "left" },
+        { "id": "c-comment", "type": "rect", "x": 474, "y": 548, "w": 688, "h": 156, "fill": "#1b2030", "stroke": "#37415e", "strokeWidth": 1, "radius": 8, "text": "INLINE THREAD · Line 59 (Resolved in Rev 2)\n\n@maya (4m ago):  Validate max key length so callers can't stuff huge payloads.\n🤖 agent/claude-backend (2m ago):  Enforced 8..128 byte bound + added unit test in Rev 2.\n\n[ ✓ Thread Resolved ]    [ Reply (r) ]", "fontSize": 12, "fontWeight": 500, "color": "#e2e8f0", "align": "left" }
+      ]
+    },
+    {
+      "id": "slide-landing-queue",
+      "title": "4. Speculative Landing Queue",
+      "notes": "How yo-git keeps main 100% green when 50 humans and agents slam the repo at once. Parallel speculative merge commits test combinations simultaneously; failing CPs are evicted cleanly without stalling healthy stacks behind them.",
+      "background": "#0b0d12",
+      "elements": [
+        { "id": "q-top", "type": "rect", "x": 0, "y": 0, "w": 1200, "h": 52, "fill": "#11141c", "stroke": "#232838", "strokeWidth": 1, "radius": 0, "text": "", "fontSize": 13, "fontWeight": 600, "color": "#f4f5f7", "align": "left" },
+        { "id": "q-brand", "type": "text", "x": 18, "y": 14, "w": 460, "h": 26, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "◆ yo-git  /  acme / core-api  ·  Speculative Landing Queue", "fontSize": 14, "fontWeight": 800, "color": "#f4f5f7", "align": "left" },
+        { "id": "q-stat", "type": "pill", "x": 860, "y": 11, "w": 320, "h": 30, "fill": "#0d2818", "stroke": "#16a34a", "strokeWidth": 1, "radius": 999, "text": "main: GREEN · 38 landed today · 0 reverts", "fontSize": 11, "fontWeight": 800, "color": "#4ade80", "align": "center" },
+
+        { "id": "q-h1", "type": "text", "x": 28, "y": 72, "w": 700, "h": 24, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "PARALLEL SPECULATIVE PIPELINE (ATOMIC CAS FAST-FORWARD TO MAIN)", "fontSize": 11, "fontWeight": 800, "color": "#818cf8", "align": "left" },
+
+        { "id": "q-c1", "type": "rect", "x": 28, "y": 104, "w": 1144, "h": 82, "fill": "#0d2218", "stroke": "#22c55e", "strokeWidth": 2, "radius": 10, "text": "  #1  LANDING NOW   |   CP-108  Virtualize interdiff renderer (@dan)\n      Speculative ref: refs/yo/queue/108 (main + CP-108)   ·   yo-runner: PASS (11.2s)   ·   Atomic CAS update to main + GitHub Mirror", "fontSize": 12, "fontWeight": 700, "color": "#86efac", "align": "left" },
+
+        { "id": "q-c2", "type": "rect", "x": 28, "y": 200, "w": 1144, "h": 82, "fill": "#2a1215", "stroke": "#ef4444", "strokeWidth": 1.5, "radius": 10, "text": "  ✕   EVICTED       |   CP-104  Upgrade pgx driver (🤖 agent/deps-bot)\n      Speculative ref: main + CP-108 + CP-104   ·   FAIL: TestPoolTimeout   ·   Evicted automatically; CP-101..103 re-based cleanly!", "fontSize": 12, "fontWeight": 700, "color": "#fca5a5", "align": "left" },
+
+        { "id": "q-c3", "type": "rect", "x": 28, "y": 296, "w": 1144, "h": 92, "fill": "#161a24", "stroke": "#6366f1", "strokeWidth": 2, "radius": 10, "text": "  #2  TESTING       |   STACK #14 (CP-101 + CP-102 + CP-103)   (🤖 claude-backend + codex-tests)\n      Speculative ref: refs/yo/queue/s14 (main + CP-108 + Stack #14)   ·   Running on yo-runner-02 (rootless Docker, $0/min)\n      Progress: [████████████░░░░] 74%  (go test passing · playwright running)", "fontSize": 12, "fontWeight": 700, "color": "#c7d2fe", "align": "left" },
+
+        { "id": "q-h2", "type": "text", "x": 28, "y": 416, "w": 700, "h": 24, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "LIVE OVERLAP RADAR & ADVISORY FILE LEASES (MCP + GIT POST-RECEIVE)", "fontSize": 11, "fontWeight": 800, "color": "#fbbf24", "align": "left" },
+
+        { "id": "q-rad", "type": "rect", "x": 28, "y": 448, "w": 1144, "h": 266, "fill": "#161a24", "stroke": "#2c3347", "strokeWidth": 1, "radius": 10, "text": "", "fontSize": 12, "fontWeight": 500, "color": "#f4f5f7", "align": "left" },
+        { "id": "q-rad1", "type": "rect", "x": 46, "y": 468, "w": 1108, "h": 68, "fill": "#2d1b06", "stroke": "#eab308", "strokeWidth": 1.5, "radius": 8, "text": "  ⚠ COLLISION   src/orders/checkout.go (lines 42–88)\n    @maya (CP-109)  ⟷  🤖 agent/claude-backend (CP-102)     |   Suggested action: Auto-stack CP-109 on top of Stack #14", "fontSize": 12, "fontWeight": 700, "color": "#fde047", "align": "left" },
+        { "id": "q-rad2", "type": "rect", "x": 46, "y": 548, "w": 1108, "h": 64, "fill": "#121620", "stroke": "#252b3d", "strokeWidth": 1, "radius": 8, "text": "  ● CLEAN LEASE  tests/api/**   ·   Held by 🤖 agent/codex-tests (expires in 12m, auto-heartbeat via MCP)\n    Other agents querying yo-git MCP automatically skip tests/api/** and pick non-overlapping issues.", "fontSize": 12, "fontWeight": 600, "color": "#93c5fd", "align": "left" },
+        { "id": "q-rad3", "type": "rect", "x": 46, "y": 624, "w": 1108, "h": 64, "fill": "#121620", "stroke": "#252b3d", "strokeWidth": 1, "radius": 8, "text": "  ● CLEAN LEASE  ui/components/diff.tsx   ·   Held by 👤 @dan (CP-108, currently #1 in Landing Queue)\n    0 overlapping open CPs.", "fontSize": 12, "fontWeight": 600, "color": "#cbd5e1", "align": "left" }
+      ]
+    },
+    {
+      "id": "slide-agents-mirror",
+      "title": "5. Agents, Policies & GitHub Mirror",
+      "notes": "Admin & self-hosting control panel: scoped Agent Identities (unlimited agents included, $0/min self-hosted runners), hard pre-receive path enforcement, spend ledger, and 1-click GitHub Outbound Mirror.",
+      "background": "#0b0d12",
+      "elements": [
+        { "id": "a-top", "type": "rect", "x": 0, "y": 0, "w": 1200, "h": 52, "fill": "#11141c", "stroke": "#232838", "strokeWidth": 1, "radius": 0, "text": "", "fontSize": 13, "fontWeight": 600, "color": "#f4f5f7", "align": "left" },
+        { "id": "a-brand", "type": "text", "x": 18, "y": 14, "w": 480, "h": 26, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "◆ yo-git  /  acme / core-api  ·  Agents & GitHub Mirror", "fontSize": 14, "fontWeight": 800, "color": "#f4f5f7", "align": "left" },
+        { "id": "a-new", "type": "pill", "x": 996, "y": 11, "w": 184, "h": 30, "fill": "#4f46e5", "stroke": "#6366f1", "strokeWidth": 1, "radius": 8, "text": "+ New Agent Identity", "fontSize": 12, "fontWeight": 700, "color": "#ffffff", "align": "center" },
+
+        { "id": "a-h1", "type": "text", "x": 28, "y": 72, "w": 680, "h": 24, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "AGENT IDENTITIES & PRE-RECEIVE PATH POLICIES (UNLIMITED AGENTS · $0 RUNNER TAX)", "fontSize": 11, "fontWeight": 800, "color": "#818cf8", "align": "left" },
+
+        { "id": "a-row1", "type": "rect", "x": 28, "y": 104, "w": 720, "h": 110, "fill": "#161a24", "stroke": "#22c55e", "strokeWidth": 1.5, "radius": 10, "text": "  🤖 agent/claude-backend   (Sponsor: @maya · ACTIVE)\n  Allow: src/**, migrations/**     |   Deny: src/auth/**, .yo/**, push-to-main\n  30d stats: 112 CPs landed · 3.5% queue eviction · $48.20 reported spend   [Kill Switch]", "fontSize": 12, "fontWeight": 600, "color": "#f4f5f7", "align": "left" },
+
+        { "id": "a-row2", "type": "rect", "x": 28, "y": 226, "w": 720, "h": 110, "fill": "#161a24", "stroke": "#2c3347", "strokeWidth": 1, "radius": 10, "text": "  🤖 agent/codex-tests   (Sponsor: @dan · ACTIVE)\n  Allow: tests/**, **/*_test.go    |   Deny: src/**, .yo/**, push-to-main\n  30d stats: 89 CPs landed · 1.1% queue eviction · $22.10 reported spend    [Kill Switch]", "fontSize": 12, "fontWeight": 600, "color": "#cbd5e1", "align": "left" },
+
+        { "id": "a-row3", "type": "rect", "x": 28, "y": 348, "w": 720, "h": 110, "fill": "#161a24", "stroke": "#2c3347", "strokeWidth": 1, "radius": 10, "text": "  🤖 agent/cursor-ui   (Sponsor: @dan · IDLE)\n  Allow: ui/**                     |   Deny: src/**, .yo/**, push-to-main\n  30d stats: 41 CPs landed · 4.8% queue eviction · $19.80 reported spend    [Kill Switch]", "fontSize": 12, "fontWeight": 600, "color": "#cbd5e1", "align": "left" },
+
+        { "id": "a-mcp", "type": "rect", "x": 28, "y": 476, "w": 720, "h": 236, "fill": "#131722", "stroke": "#252b3d", "strokeWidth": 1, "radius": 10, "text": "CONNECT ANY AGENT VIA MCP (CLAUDE CODE / CODEX / CURSOR)\n\n  $ yo-git mcp config --agent claude-backend\n\n  {\n    \"mcpServers\": {\n      \"yo-git\": { \"url\": \"https://code.mysite.com/mcp\", \"token\": \"yogit_ag_...\" }\n    }\n  }\n\n  Tools exposed: acquire_lease · check_overlaps · attach_evidence · enqueue_stack", "fontSize": 12, "fontWeight": 500, "color": "#93c5fd", "align": "left" },
+
+        { "id": "a-m-card", "type": "rect", "x": 772, "y": 104, "w": 400, "h": 354, "fill": "#141824", "stroke": "#16a34a", "strokeWidth": 1.5, "radius": 10, "text": "", "fontSize": 12, "fontWeight": 500, "color": "#f4f5f7", "align": "left" },
+        { "id": "a-m-h", "type": "text", "x": 792, "y": 122, "w": 360, "h": 24, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "⇄ GITHUB MIRROR (ACTIVE)", "fontSize": 12, "fontWeight": 800, "color": "#4ade80", "align": "left" },
+        { "id": "a-m-body", "type": "text", "x": 792, "y": 156, "w": 360, "h": 210, "fill": "transparent", "stroke": "transparent", "strokeWidth": 0, "radius": 0, "text": "Target Remote:\n  github.com/acme/core-api (Private)\n\nSync Mode:\n  ● Outbound Mirror on every main landing\n  ○ Bidirectional branch sync\n\nLast Sync:\n  12 seconds ago · commit 57ef3c5 · OK\n\nZero lock-in: full Git history always\nreplicated cleanly to GitHub.", "fontSize": 12, "fontWeight": 600, "color": "#e2e8f0", "align": "left" },
+        { "id": "a-m-btn", "type": "pill", "x": 792, "y": 398, "w": 360, "h": 38, "fill": "#1e2436", "stroke": "#37415e", "strokeWidth": 1, "radius": 8, "text": "Sync Now  ·  Test Mirror Connection", "fontSize": 12, "fontWeight": 700, "color": "#ffffff", "align": "center" },
+
+        { "id": "a-ops", "type": "rect", "x": 772, "y": 476, "w": 400, "h": 236, "fill": "#161a24", "stroke": "#2c3347", "strokeWidth": 1, "radius": 10, "text": "SELF-HOSTED INSTANCE HEALTH\n\nHost:        https://code.mysite.com\nBinary:      yo-git v1.0.0 (Go · 184 MB RAM)\nGit Engine:  git 2.47 (reftable backend)\nDatabase:    PostgreSQL 16 (zero Redis)\nRunners:     2 online (rootless Docker)\nLast Backup: Today 03:00 UTC (142 MB .zst)\n\n[ Create Snapshot Backup Now ]", "fontSize": 12, "fontWeight": 600, "color": "#cbd5e1", "align": "left" }
+      ]
+    }
+  ]
+}

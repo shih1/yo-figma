@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Illuminate HUD Frame (Studio Fixture Harness)</title>
+    <link rel="stylesheet" href="/ui/styles/app.css" />
+    <style>
+      /* Allow studio iframe clicks without dragging desktop window chrome */
+      .topbar {
+        -webkit-app-region: no-drag;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="brand">ILLUMINATE</span>
+          <span id="s1StatusBadge" class="s1-badge offline">
+            <span class="s1-dot"></span>
+            <span id="s1StatusText">Clef-Flash · offline</span>
+          </span>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar" aria-label="Navigation and Live Agents">
+          <div class="side-section">
+            <div id="viewList" class="side-list"></div>
+          </div>
+
+          <div class="side-section">
+            <div class="side-heading">AGENTS (PS)</div>
+            <div id="agentList" class="side-list"></div>
+          </div>
+        </aside>
+
+        <main id="stage" class="stage" aria-label="Active Stage"></main>
+      </div>
+    </div>
+
+    <script src="/fixtures.js"></script>
+    <script>
+      (() => {
+        const params = new URLSearchParams(window.location.search);
+        let activeFixture = params.get('fixture') || 'pray';
+
+        function jsonResponse(obj, status = 200) {
+          return new Response(JSON.stringify(obj), {
+            status,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
+
+        const nativeFetch = window.fetch.bind(window);
+        window.fetch = async (input, init) => {
+          const url = typeof input === 'string' ? input : input?.url || '';
+          const fixtures = window.STUDIO_FIXTURES;
+          if (url.startsWith('/api/state')) {
+            const payload = fixtures.HUD_PAYLOADS[activeFixture] || fixtures.HUD_PAYLOADS.pray;
+            return jsonResponse(payload);
+          }
+          if (url.startsWith('/api/trace')) {
+            return jsonResponse(fixtures.TRACE_FIXTURE);
+          }
+          if (url.startsWith('/api/tasks/plan')) {
+            return jsonResponse(fixtures.PLAN_FIXTURE);
+          }
+          if (url.startsWith('/api/agent/godspeed')) {
+            activeFixture = 'godspeed';
+            if (window.HUD && window.HUD.state) {
+              window.HUD.state.latestPayload = fixtures.HUD_PAYLOADS.godspeed;
+              window.HUD.renderAll(true);
+            }
+            return jsonResponse({ ok: true, run: fixtures.HUD_PAYLOADS.godspeed.godspeedRuns[0] });
+          }
+          if (url.startsWith('/api/agent/continue') || url.startsWith('/api/open-url')) {
+            return jsonResponse({ ok: true });
+          }
+          return nativeFetch(input, init);
+        };
+
+        window.addEventListener('message', (ev) => {
+          const msg = ev.data;
+          if (!msg || typeof msg !== 'object') return;
+          if (msg.type === 'studio:tokens' && msg.tokens) {
+            const root = document.documentElement;
+            Object.entries(msg.tokens).forEach(([k, v]) => {
+              if (typeof k === 'string' && k.startsWith('--') && typeof v === 'string') {
+                root.style.setProperty(k, v);
+              }
+            });
+          }
+          if (msg.type === 'studio:fixture' && typeof msg.fixture === 'string') {
+            activeFixture = msg.fixture;
+            const fixtures = window.STUDIO_FIXTURES;
+            if (window.HUD && window.HUD.state) {
+              window.HUD.state.latestPayload =
+                fixtures.HUD_PAYLOADS[activeFixture] || fixtures.HUD_PAYLOADS.pray;
+              window.HUD.renderAll(true);
+            }
+          }
+        });
+      })();
+    </script>
+    <script defer src="/ui/js/state.js"></script>
+    <script defer src="/ui/js/meters.js"></script>
+    <script defer src="/ui/js/sidebar.js"></script>
+    <script defer src="/ui/js/stage.js"></script>
+    <script defer src="/ui/js/app.js"></script>
+  </body>
+</html>

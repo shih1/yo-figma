@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>yo-figma</title>
+    <link rel="stylesheet" href="/studio.css" />
+  </head>
+  <body>
+    <div id="app" class="studio-shell">
+      <header class="ribbon">
+        <div class="ribbon-group">
+          <span class="studio-brand">YO-FIGMA</span>
+          <input id="deckNameInput" class="deck-name-input" type="text" value="illuminate-v2" title="Deck filename" />
+          <button id="btnSaveDeck" class="btn btn-primary" type="button">Save</button>
+        </div>
+
+        <div class="ribbon-divider"></div>
+
+        <div class="ribbon-group">
+          <button class="btn" type="button" data-insert="text">+ Text</button>
+          <button class="btn" type="button" data-insert="rect">+ Box</button>
+          <button class="btn" type="button" data-insert="pill">+ Pill</button>
+          <button class="btn" type="button" data-insert="gif">+ GIF</button>
+          <input id="gifFileInput" type="file" accept="image/*" hidden />
+        </div>
+
+        <div class="ribbon-divider"></div>
+
+        <div class="ribbon-group">
+          <button id="btnUndo" class="btn" type="button" title="Undo (⌘Z)">↶</button>
+          <button id="btnRedo" class="btn" type="button" title="Redo (⇧⌘Z)">↷</button>
+        </div>
+
+        <div class="ribbon-spacer"></div>
+
+        <div class="ribbon-group">
+          <select id="zoomSelect" class="ribbon-select" title="Zoom">
+            <option value="fit">Fit</option>
+            <option value="0.75">75%</option>
+            <option value="1">100%</option>
+          </select>
+          <button id="btnCopySpec" class="btn" type="button">Copy Spec</button>
+          <button id="btnPresent" class="btn btn-accent" type="button">Present ▶</button>
+        </div>
+      </header>
+
+      <div class="studio-body">
+        <aside class="filmstrip" aria-label="Slides">
+          <div class="pane-head">
+            <span>SLIDES</span>
+            <div class="pane-actions">
+              <button id="btnAddSlide" class="icon-btn" type="button" title="New slide">+</button>
+              <button id="btnDupSlide" class="icon-btn" type="button" title="Duplicate slide">⧉</button>
+              <button id="btnDelSlide" class="icon-btn" type="button" title="Delete slide">✕</button>
+            </div>
+          </div>
+          <div id="slideList" class="slide-list"></div>
+        </aside>
+
+        <main class="canvas-col">
+          <div id="stageViewport" class="stage-viewport">
+            <div id="slideWrapper" class="slide-wrapper">
+              <div id="slideCanvas" class="slide-canvas"></div>
+              <div id="guideV" class="snap-guide snap-guide-v" hidden></div>
+              <div id="guideH" class="snap-guide snap-guide-h" hidden></div>
+            </div>
+          </div>
+        </main>
+
+        <aside class="inspector" aria-label="Format">
+          <div id="formatSection" class="inspector-section"></div>
+        </aside>
+      </div>
+    </div>
+
+    <div id="presentOverlay" class="present-overlay" hidden>
+      <div id="presentStage" class="present-stage"></div>
+      <div class="present-bar">
+        <button id="btnPresPrev" class="btn" type="button">←</button>
+        <span id="presCounter" class="pres-counter">1 / 3</span>
+        <button id="btnPresNext" class="btn" type="button">→</button>
+        <button id="btnPresExit" class="btn" type="button">Esc</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="/fixtures.js"></script>
+    <script src="/studio.js"></script>
+  </body>
+</html>
